@@ -48,3 +48,8 @@ VERSION 8 UPDATE
 - Added an Expiring in 1-7 Days filter in the Students section.
 - Added an in-app receipt preview and Download PDF button. PDF download uses jsPDF from a CDN; internet is required. If the library cannot load, a print-to-PDF fallback is provided.
 - Keep the same GitHub Pages repository and URL when replacing these files so existing local data remains on the same origin. Export a JSON backup before updating.
+
+VERSION 9 UPDATE
+- Receipt PDF now uses the iPhone/browser's native Hindi-capable text rendering and Print/Save as PDF flow, avoiding broken Devanagari glyphs from the built-in jsPDF Helvetica font.
+- WhatsApp fee reminder message is now in Hindi.
+- Expiring in 1-7 Days remains directly beside Expired Students in the student filter.

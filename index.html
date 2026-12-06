@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#173b68"><meta name="description" content="Professional English Library Management App">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
+<title>DhanLaxmi Library</title>
+<style>
+:root{--navy:#102b50;--blue:#245b9a;--gold:#e0b34f;--bg:#f3f6fc;--card:#fff;--text:#17243a;--muted:#718096;--green:#16865b;--red:#c43e48;--line:#e4eaf3;--purple:#7655b7;--teal:#168f9b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+header{background:linear-gradient(125deg,#10264a 0%,#1e5288 58%,#347db0 100%);color:#fff;padding:20px 18px 24px;border-radius:0 0 26px 26px;display:flex;align-items:center;gap:13px;box-shadow:0 10px 28px #173b6826}
+header img{width:64px;height:64px;object-fit:cover;border-radius:15px;border:2px solid #d8ad48}header h1{font-size:22px;margin:0 0 4px}header p{margin:0;color:#d9e7f7;font-size:12px}
+main{padding:15px 14px 100px;max-width:780px;margin:auto}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:15px;box-shadow:0 7px 22px #19385c0d}
+.stat{position:relative;overflow:hidden;background:linear-gradient(145deg,#fff,#f5f8ff)}.stat:nth-child(4n+1){border-top:3px solid #3478bd}.stat:nth-child(4n+2){border-top:3px solid #18a18b}.stat:nth-child(4n+3){border-top:3px solid #e0ad3f}.stat:nth-child(4n){border-top:3px solid #8b6bc5}.stat small{color:var(--muted);display:block;font-size:12px;font-weight:650}.stat strong{font-size:23px;display:block;margin-top:8px;letter-spacing:-.4px}
+.section-title{font-size:17px;margin:21px 2px 11px;font-weight:800;letter-spacing:-.2px;color:#1b3558}.cabin-row{margin:12px 0}.cabin-head{display:flex;justify-content:space-between;font-size:13px;margin-bottom:7px}.bar{height:8px;background:#e8edf4;border-radius:10px;overflow:hidden}.bar span{display:block;height:100%;background:#2b659c;border-radius:10px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;backdrop-filter:blur(16px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 2px calc(9px + env(safe-area-inset-bottom));z-index:5;box-shadow:0 -8px 22px #19385c0b}
+nav button{border:0;background:none;color:#718096;font-size:10px;padding:4px;display:flex;flex-direction:column;align-items:center;gap:3px}nav button b{font-size:18px;font-weight:500}nav button.active{color:var(--blue);font-weight:800;background:#eaf2fc;border-radius:12px}
+.toolbar{display:flex;gap:8px;align-items:center;margin:13px 0}input,select,textarea{width:100%;padding:11px;border:1px solid #dce3ed;border-radius:10px;background:#fff;color:var(--text);font:inherit;font-size:14px}
+textarea{min-height:65px;resize:vertical}.btn{border:0;border-radius:11px;background:linear-gradient(135deg,#245b9a,#347fba);color:#fff;padding:11px 14px;font-weight:700;font-size:13px;cursor:pointer;box-shadow:0 4px 10px #245b9a25}.btn.secondary{background:#eaf0f8;color:var(--blue)}.btn.danger{background:#fff0f0;color:var(--red)}.btn.green{background:#e8f7ef;color:var(--green)}
+.toolbar .btn{white-space:nowrap}.student{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}.student:last-child{border:0}.student-name{font-weight:700}.sub{font-size:12px;color:var(--muted);margin-top:4px}.avatar{width:48px;height:48px;object-fit:cover;border-radius:50%;background:#eaf0f8;flex-shrink:0}.pill{font-size:11px;padding:5px 8px;border-radius:20px;background:#e8f7ef;color:var(--green);white-space:nowrap}.pill.expired,.pill.pending{background:#fff0f0;color:var(--red)}.pill.partial{background:#fff6df;color:#946b09}.pill{font-weight:750;letter-spacing:.1px}.student{gap:12px}.student .student-name{letter-spacing:-.1px}
+.seat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.seat{border-radius:11px;padding:12px 4px;text-align:center;background:#eaf7ef;color:var(--green);font-size:11px}.seat.booked{background:linear-gradient(135deg,#e5efff,#dce9fb);color:var(--blue);border:1px solid #cbdcf5}.seat strong{display:block;font-size:16px;margin-bottom:4px}
+.hidden{display:none!important}.empty{text-align:center;padding:24px 8px;color:var(--muted);font-size:13px}.modal{position:fixed;inset:0;background:#0b1b2c88;z-index:10;display:flex;align-items:flex-end;justify-content:center}.sheet{background:var(--bg);width:100%;max-width:660px;max-height:94vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px 15px calc(22px + env(safe-area-inset-bottom))}
+.sheet h2{margin:0 0 13px;font-size:20px;color:#18375f;letter-spacing:-.3px}.field{margin:10px 0}.field label{display:block;font-size:12px;color:var(--muted);margin:0 0 6px}.form-actions{display:flex;gap:8px;margin-top:14px}.form-actions button{flex:1}.payment-row{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}.muted{color:var(--muted)}.notice{font-size:12px;color:var(--muted);line-height:1.5;margin-top:14px}
+.photo-preview{width:84px;height:84px;border-radius:50%;object-fit:cover;background:#eaf0f8;display:block;margin:6px 0}.seg{display:flex;gap:7px;flex-wrap:wrap}.seg label{border:1px solid #dce3ed;background:white;padding:9px 11px;border-radius:9px;font-size:13px}.seg input{width:auto;margin-right:5px}
+@media(min-width:600px){.grid{grid-template-columns:repeat(4,1fr)}.seat-grid{grid-template-columns:repeat(4,1fr)}.modal{align-items:center}.sheet{border-radius:20px}}
+</style></head>
+<body>
+<header><img src="icon-192.png" alt="DhanLaxmi logo"><div><h1 id="brand-title">DhanLaxmi Library</h1><p>Self Study Library Management</p><p id="brand-phone"></p></div></header>
+<main>
+<section id="dashboard">
+<div class="grid" id="stats"></div>
+<div class="section-title">Cabin Overview</div><div class="card" id="cabin-summary"></div>
+<div class="section-title">Fee & Renewal Reminders</div><div class="card" id="expiry-reminders"></div>
+<div class="section-title">Recent Payments</div><div class="card" id="recent-payments"></div>
+</section>
+<section id="students" class="hidden">
+<div class="toolbar"><input id="search" placeholder="Search by name, mobile or seat"><button class="btn" onclick="openStudentForm()">+ Add Student</button></div>
+<div class="toolbar"><select id="student-filter" onchange="renderStudents()"><option value="all">All Students</option><option value="paid">Paid</option><option value="partial">Partially Paid</option><option value="pending">Pending</option><option value="expired">Expired Membership</option></select></div>
+<div class="card" id="student-list"></div>
+</section>
+<section id="seats" class="hidden"><div class="section-title">Seat Management — 30 Seats</div><div id="seat-map"></div></section>
+<section id="payments" class="hidden"><div class="section-title">Payment History</div><div class="card"><div id="payment-list"></div></div></section>
+<section id="settings" class="hidden">
+<div class="section-title">Owner Profile</div><div class="card">
+<div class="field"><label>Library / Owner Name</label><input id="owner-name" placeholder="DhanLaxmi Library"></div>
+<div class="field"><label>Mobile Number</label><input id="owner-phone" inputmode="tel" placeholder="Mobile Number"></div>
+<button class="btn" onclick="saveOwner()">Save Profile</button></div>
+<div class="section-title">Data Backup</div><div class="card"><p class="muted" style="font-size:13px">Download backups regularly and keep them in a safe place.</p><div class="form-actions"><button class="btn" onclick="exportBackup()">Download Backup</button><button class="btn secondary" onclick="document.getElementById('backup-file').click()">Restore Backup</button></div><input id="backup-file" type="file" accept="application/json,.json" class="hidden" onchange="importBackup(event)"></div>
+<div class="section-title">Login Security</div><div class="card"><div class="field"><label>New PIN (4–12 digits)</label><input id="new-pin" type="password" inputmode="numeric" maxlength="12" placeholder="New PIN"></div><button class="btn" onclick="setPin()">Save PIN</button> <button class="btn secondary" onclick="lockApp()">Lock Now</button></div>
+<p class="notice">This PIN is a local device lock only. Your data is currently stored on this iPhone. Secure cloud backup and multi-device sync require a separate backend connection.</p>
+</section></main>
+<nav>
+<button class="active" data-tab="dashboard" onclick="showTab('dashboard')"><b>⌂</b>Home</button>
+<button data-tab="students" onclick="showTab('students')"><b>♙</b>Students</button>
+<button data-tab="seats" onclick="showTab('seats')"><b>▦</b>Seats</button>
+<button data-tab="payments" onclick="showTab('payments')"><b>₹</b>Payments</button>
+<button data-tab="settings" onclick="showTab('settings')"><b>⚙</b>Settings</button>
+</nav>
+<div id="modal" class="modal hidden" onclick="if(event.target===this)closeModal()"><div class="sheet" id="sheet"></div></div>
+<div id="login-screen" style="position:fixed;inset:0;background:#f3f6fb;z-index:30;display:none;align-items:center;justify-content:center;padding:24px"><div class="card" style="width:100%;max-width:390px;text-align:center"><img src="icon-192.png" style="width:76px;height:76px;border-radius:18px"><h2>DhanLaxmi Library</h2><p id="login-message" class="muted" style="font-size:13px"></p><input id="login-pin" type="password" inputmode="numeric" placeholder="PIN" style="margin:12px 0"><button class="btn" style="width:100%" onclick="unlockApp()">Log In</button><p id="login-error" style="color:#c43e48;font-size:12px"></p></div></div>
+<script>
+const CABINS={A:6,B:5,C:6,D:8,E:5},KEY='dhanlaxmi-library-v1';
+let data=loadData();
+function loadData(){try{let d=JSON.parse(localStorage.getItem(KEY));if(!d||!Array.isArray(d.students))d={students:[],payments:[],owner:{name:'DhanLaxmi Library',phone:''}};d.payments=d.payments||[];d.owner=d.owner||{name:'DhanLaxmi Library',phone:''};d.students=d.students.map(s=>{let fee=Number(s.fee||0),legacy=s.paidThisCycle===undefined;return {...s,paidThisCycle:Number(s.paidThisCycle??(legacy?fee:0)),membershipPaid:s.membershipPaid??legacy,cycleSettled:s.cycleSettled??legacy,photo:s.photo||'',fee}});return d}catch(e){return {students:[],payments:[],owner:{name:'DhanLaxmi Library',phone:''}}}}
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function today(){let d=new Date();d.setHours(0,0,0,0);return d}
+function iso(d){let x=new Date(d);return new Date(x.getTime()-x.getTimezoneOffset()*60000).toISOString().slice(0,10)}
+function addMonth(date){let d=new Date(date+'T12:00:00'),day=d.getDate();d.setMonth(d.getMonth()+1);if(d.getDate()<day)d.setDate(0);return iso(d)}
+function fmt(date){return date?new Date(date+'T12:00:00').toLocaleDateString('hi-IN',{day:'numeric',month:'short',year:'numeric'}):'—'}
+function active(s){return !!s.expiry&&s.expiry>=iso(today())}
+function due(s){if(s.cycleSettled&&s.expiry&&s.expiry<iso(today())){s.cycleSettled=false;s.paidThisCycle=0}return s.cycleSettled?0:Math.max(0,Number(s.fee||0)-Number(s.paidThisCycle||0))}
+function feeStatus(s){let d=due(s);return d<=0?'paid':s.paidThisCycle>0?'partial':'pending'}
+function money(n){return '₹'+Number(n||0).toLocaleString('en-IN')}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function showTab(t){document.querySelectorAll('main>section').forEach(x=>x.classList.add('hidden'));document.getElementById(t).classList.remove('hidden');document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===t));render()}
+function render(){renderDashboard();renderStudents();renderSeats();renderPayments();let o=data.owner||{};let n=document.getElementById('owner-name'),p=document.getElementById('owner-phone');if(n&&document.activeElement!==n)n.value=o.name||'DhanLaxmi Library';if(p&&document.activeElement!==p)p.value=o.phone||'';document.getElementById('brand-title').textContent=o.name||'DhanLaxmi Library';document.getElementById('brand-phone').textContent=o.phone||''}
+function renderDashboard(){
+ let activeN=data.students.filter(active).length,expired=data.students.length-activeN,month=iso(today()).slice(0,7);
+ let coll=data.payments.filter(p=>p.date?.slice(0,7)===month).reduce((a,p)=>a+Number(p.amount||0),0);
+ let pending=data.students.reduce((a,s)=>a+due(s),0);
+ document.getElementById('stats').innerHTML=[['Total Students',data.students.length],['Active Students',activeN],['Expired',expired],['Monthly Collection',money(coll)],['Outstanding Fees',money(pending)]].map(x=>`<div class="card stat"><small>${x[0]}</small><strong>${x[1]}</strong></div>`).join('');
+ document.getElementById('cabin-summary').innerHTML=Object.entries(CABINS).map(([c,n])=>{let used=Array.from({length:n},(_,i)=>data.students.some(s=>s.cabin===c&&s.seat===i+1&&active(s))).filter(Boolean).length;return `<div class="cabin-row"><div class="cabin-head"><b>Cabin ${c}</b><span>${used}/${n} seats occupied</span></div><div class="bar"><span style="width:${used/n*100}%"></span></div></div>`}).join('');
+ let alerts=data.students.filter(s=>!active(s)||Math.ceil((new Date((s.expiry||'2000-01-01')+'T12:00:00')-today())/86400000)<=7||due(s)>0).sort((a,b)=>(a.expiry||'').localeCompare(b.expiry||''));
+ document.getElementById('expiry-reminders').innerHTML=alerts.length?alerts.map(s=>{let days=s.expiry?Math.ceil((new Date(s.expiry+'T12:00:00')-today())/86400000):-999;let msg=!active(s)?'Membership Expired':days<=7?`${Math.max(0,days)} days until expiry`:'Pending';return `<div class="payment-row"><div><b>${esc(s.name)}</b><div class="sub">${msg} · Outstanding: ${money(due(s))}</div></div><button class="btn secondary" onclick="studentDetail('${s.id}')">View</button></div>`}).join(''):'<div class="empty">No reminders at the moment.</div>';
+ let recent=[...data.payments].sort((a,b)=>(b.date||'').localeCompare(a.date||'')).slice(0,4);
+ document.getElementById('recent-payments').innerHTML=recent.length?recent.map(p=>`<div class="payment-row"><div><b>${esc(p.name)}</b><div class="sub">${fmt(p.date)}</div></div><b>${money(p.amount)}</b></div>`).join(''):'<div class="empty">No payments yet</div>';
+}
+function renderStudents(){
+ let q=(document.getElementById('search')?.value||'').toLowerCase(),filter=document.getElementById('student-filter')?.value||'all';
+ let list=data.students.filter(s=>(s.name.toLowerCase().includes(q)||String(s.phone).includes(q)||`${s.cabin} ${s.seat}`.toLowerCase().includes(q))&&(filter==='all'||(filter==='expired'?!active(s):feeStatus(s)===filter)));
+ document.getElementById('student-list').innerHTML=list.length?list.map(s=>`<div class="student"><img class="avatar" src="${s.photo||'icon-192.png'}"><div style="flex:1;min-width:0" onclick="studentDetail('${s.id}')"><div class="student-name">${esc(s.name)}</div><div class="sub">${esc(s.phone)} · Cabin ${s.cabin}, Seat ${s.seat}</div><div class="sub">Due: ${money(due(s))} · Expiry: ${fmt(s.expiry)}</div></div><span class="pill ${feeStatus(s)}">${feeStatus(s)==='paid'?'Paid':feeStatus(s)==='partial'?'Partial':'Due'}</span></div>`).join(''):'<div class="empty">No students found. Tap Add Student to create one.</div>';
+}
+function renderSeats(){document.getElementById('seat-map').innerHTML=Object.entries(CABINS).map(([c,n])=>`<div class="section-title">Cabin ${c} (${n} Seats)</div><div class="card seat-grid">${Array.from({length:n},(_,i)=>{let no=i+1,s=data.students.find(x=>x.cabin===c&&x.seat===no&&active(x));return `<div class="seat ${s?'booked':''}"><strong>${no}</strong>${s?esc(s.name):'Available'}</div>`}).join('')}</div>`).join('')}
+function renderPayments(){let a=[...data.payments].sort((x,y)=>(y.date||'').localeCompare(x.date||''));document.getElementById('payment-list').innerHTML=a.length?a.map(p=>`<div class="payment-row"><div><b>${esc(p.name)}</b><div class="sub">${fmt(p.date)} · ${esc(p.note||'Fee')}</div></div><b>${money(p.amount)}</b></div>`).join(''):'<div class="empty">No payment records yet</div>'}
+document.getElementById('search').addEventListener('input',renderStudents);
+function openModal(x){document.getElementById('sheet').innerHTML=x;document.getElementById('modal').classList.remove('hidden')}
+function closeModal(){document.getElementById('modal').classList.add('hidden')}
+function openStudentForm(id=null){
+ let old=data.students.find(x=>x.id===id),s=old||{name:'',phone:'',address:'',cabin:'A',seat:1,fee:500,paidThisCycle:0,start:iso(today()),expiry:addMonth(iso(today())),photo:''};
+ openModal(`<h2>${id?'Edit Student':'Add New Student'}</h2><form id="student-form">
+ <div class="field"><label>Student Photo</label><input name="photoFile" id="photo-file" type="file" accept="image/*"><img id="photo-preview" class="photo-preview" src="${s.photo||'icon-192.png'}"></div>
+ <div class="field"><label>Full Name</label><input name="name" required value="${esc(s.name)}"></div>
+ <div class="field"><label>Mobile Number</label><input name="phone" inputmode="numeric" required value="${esc(s.phone)}"></div>
+ <div class="field"><label>Full Address</label><textarea name="address">${esc(s.address)}</textarea></div>
+ <div class="field"><label>Cabin</label><select name="cabin" id="cabin-select">${Object.keys(CABINS).map(c=>`<option ${s.cabin===c?'selected':''}>${c}</option>`).join('')}</select></div>
+ <div class="field"><label>Seat Number</label><select name="seat" id="seat-select"></select></div>
+ <div class="field"><label>Monthly Fee (₹)</label><input name="fee" type="number" min="1" required value="${s.fee}"></div>
+ ${id?'':`<div class="field"><label>Fee Status</label><div class="seg"><label><input type="radio" name="paymode" value="paid" checked> Paid in Full</label><label><input type="radio" name="paymode" value="partial"> Partially Paid</label><label><input type="radio" name="paymode" value="pending"> Due</label></div></div><div class="field" id="initial-paid-wrap"><label>Amount Paid Now (₹)</label><input name="initialPaid" id="initial-paid" type="number" min="0" value="${s.fee}"></div>`}
+ <div class="field"><label>Start Date</label><input name="start" type="date" required value="${s.start}"></div>
+ <div class="form-actions"><button type="button" class="btn secondary" onclick="closeModal()">Cancel</button><button class="btn">Save</button></div></form>`);
+ const cabin=document.getElementById('cabin-select'),seat=document.getElementById('seat-select');
+ function fillSeats(){let c=cabin.value;seat.innerHTML=Array.from({length:CABINS[c]},(_,i)=>`<option value="${i+1}" ${Number(s.seat)===i+1?'selected':''}>Seat ${i+1}</option>`).join('')}
+ cabin.addEventListener('change',fillSeats);fillSeats();
+ const photoInput=document.getElementById('photo-file');photoInput.addEventListener('change',()=>{let f=photoInput.files[0];if(!f)return;let r=new FileReader();r.onload=()=>document.getElementById('photo-preview').src=r.result;r.readAsDataURL(f)});
+ if(!id){document.querySelectorAll('input[name="paymode"]').forEach(r=>r.addEventListener('change',()=>{let v=document.querySelector('input[name="paymode"]:checked').value,w=document.getElementById('initial-paid-wrap'),a=document.getElementById('initial-paid');w.classList.toggle('hidden',v==='pending');a.value=v==='paid'?document.querySelector('input[name="fee"]')?.value||s.fee:0}))}
+ document.getElementById('student-form').onsubmit=async e=>{e.preventDefault();let f=new FormData(e.target),c=f.get('cabin'),n=Number(f.get('seat'));let occupied=data.students.some(x=>x.id!==id&&x.cabin===c&&x.seat===n&&active(x));if(occupied){alert('This seat is already occupied.');return}
+ let photo=s.photo||'';let file=photoInput.files[0];if(file){if(file.size>5*1024*1024){alert('Please choose a photo smaller than 5 MB.');return}photo=await compressPhoto(file)}
+ let fee=Number(f.get('fee')),start=f.get('start'),paid=id?Number(s.paidThisCycle||0):Number(f.get('initialPaid')||0),mode=id?'':f.get('paymode');if(!id&&mode==='pending')paid=0;if(!id&&mode==='paid')paid=fee;paid=Math.min(fee,Math.max(0,paid));
+ let obj={...s,id:id||crypto.randomUUID(),name:f.get('name').trim(),phone:f.get('phone').trim(),address:f.get('address').trim(),cabin:c,seat:n,fee,start,expiry:id?s.expiry:addMonth(start),paidThisCycle:paid,membershipPaid:id?(s.membershipPaid??true):(paid>=fee),cycleSettled:id?(s.cycleSettled??true):(paid>=fee),photo};
+ if(id){data.students=data.students.map(x=>x.id===id?obj:x)}else{data.students.push(obj);if(paid>0)data.payments.push({id:crypto.randomUUID(),studentId:obj.id,name:obj.name,amount:paid,date:start,note:paid>=fee?'Initial fee':'Partial Initial fee'})}
+ save();closeModal()};
+}
+function compressPhoto(file){return new Promise(resolve=>{let img=new Image(),url=URL.createObjectURL(file);img.onload=()=>{let c=document.createElement('canvas'),scale=Math.min(1,500/Math.max(img.width,img.height));c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);resolve(c.toDataURL('image/jpeg',.72))};img.onerror=()=>{URL.revokeObjectURL(url);resolve('')};img.src=url})}
+function studentDetail(id){
+ let s=data.students.find(x=>x.id===id);if(!s)return;let hist=data.payments.filter(p=>p.studentId===id||p.name===s.name).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+ openModal(`<h2>${esc(s.name)}</h2><div class="card"><div style="display:flex;gap:12px;align-items:center"><img class="avatar" style="width:70px;height:70px" src="${s.photo||'icon-192.png'}"><div><b>${esc(s.phone)}</b><div class="sub">${esc(s.address||'No address provided')}</div></div></div><p>Cabin ${s.cabin}, Seat ${s.seat}</p><p>Monthly Fee: <b>${money(s.fee)}</b></p><p>Paid This Cycle: <b>${money(s.paidThisCycle)}</b> · Due: <b style="color:${due(s)>0?'#c43e48':'#16865b'}">${money(due(s))}</b></p><p>Expiry: <b>${fmt(s.expiry)}</b></p><span class="pill ${feeStatus(s)}">${feeStatus(s)==='paid'?'Paid':feeStatus(s)==='partial'?'Partially Paid':'Pending'}</span></div>
+ <div class="form-actions"><button class="btn" onclick="collectPayment('${id}')">Collect Payment / Renew</button><button class="btn secondary" onclick="openStudentForm('${id}')">Edit Profile</button></div>
+ <div class="form-actions"><button class="btn secondary" onclick="changeSeat('${id}')">Change Seat</button><button class="btn secondary" onclick="shareReceipt('${id}')">Receipt / PDF</button></div>
+ <div class="form-actions"><button class="btn green" onclick="whatsappReminder('${id}')">WhatsApp Reminder</button><button class="btn danger" onclick="deleteStudent('${id}')">Delete Student</button></div>
+ <div class="section-title">Payment History</div>${hist.length?hist.map(p=>`<div class="payment-row"><span>${fmt(p.date)} · ${esc(p.note||'Fee')}</span><b>${money(p.amount)}</b></div>`).join(''):'<div class="empty">No payments yet</div>'}`);
+}
+function collectPayment(id){
+ let s=data.students.find(x=>x.id===id);if(!s)return;
+ openModal(`<h2>Collect Payment / Renew</h2><p>${esc(s.name)} · Current Outstanding: ${money(due(s))}</p><form id="pay-form"><div class="field"><label>Paid Amount (₹)</label><input name="amount" type="number" min="1" required value="${due(s)||s.fee}"></div><div class="field"><label>Payment Date</label><input name="date" type="date" required value="${iso(today())}"></div><div class="field"><label>Note</label><input name="note" value="Monthly Fee / Renewal"></div><div class="form-actions"><button type="button" class="btn secondary" onclick="studentDetail('${id}')">Cancel</button><button class="btn">Submit Payment</button></div></form>`);
+ document.getElementById('pay-form').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target),amount=Number(f.get('amount')),date=f.get('date');if(amount<=0)return;if(s.cycleSettled){s.paidThisCycle=0;s.cycleSettled=false;}s.paidThisCycle=Number(s.paidThisCycle||0)+amount;data.payments.push({id:crypto.randomUUID(),studentId:id,name:s.name,amount,date,note:f.get('note')||'Fee'});if(due(s)<=0){let base=s.membershipPaid?(s.expiry&&s.expiry>date?s.expiry:date):date;s.expiry=addMonth(base);s.start=date;s.membershipPaid=true;s.cycleSettled=true;s.paidThisCycle=Number(s.fee||0);}save();studentDetail(id)};
+}
+function changeSeat(id){let s=data.students.find(x=>x.id===id);if(!s)return;openModal(`<h2>Change Seat</h2><form id="seat-form"><div class="field"><label>Cabin</label><select name="cabin" id="move-cabin">${Object.keys(CABINS).map(c=>`<option ${s.cabin===c?'selected':''}>${c}</option>`).join('')}</select></div><div class="field"><label>Seat Number</label><select name="seat" id="move-seat"></select></div><div class="form-actions"><button type="button" class="btn secondary" onclick="studentDetail('${id}')">Cancel</button><button class="btn">Update Seat</button></div></form>`);let c=document.getElementById('move-cabin'),n=document.getElementById('move-seat');function fill(){n.innerHTML=Array.from({length:CABINS[c.value]},(_,i)=>`<option value="${i+1}" ${s.seat===i+1&&s.cabin===c.value?'selected':''}>Seat ${i+1}</option>`).join('')}c.onchange=fill;fill();document.getElementById('seat-form').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target),cab=f.get('cabin'),seat=Number(f.get('seat'));if(data.students.some(x=>x.id!==id&&x.cabin===cab&&x.seat===seat&&active(x))){alert('This seat is already occupied.');return}s.cabin=cab;s.seat=seat;save();studentDetail(id)}}
+function whatsappReminder(id){let s=data.students.find(x=>x.id===id),o=data.owner||{};let msg=`Hello ${s.name}, this is a reminder from DhanLaxmi Library. Your outstanding fee is ${money(due(s))} and your membership expires on ${fmt(s.expiry)}. Please pay your dues or renew your membership. Contact: ${o.phone||''}`;let phone=String(s.phone||'').replace(/\D/g,'');let url=phone?`https://wa.me/91${phone}?text=${encodeURIComponent(msg)}`:`https://wa.me/?text=${encodeURIComponent(msg)}`;window.open(url,'_blank')}
+function shareReceipt(id){let s=data.students.find(x=>x.id===id),p=data.payments.filter(x=>x.studentId===id).sort((a,b)=>(b.date||'').localeCompare(a.date||''))[0],o=data.owner||{};let page=`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fee Receipt</title><style>body{font-family:Arial;padding:22px;color:#172235}.box{max-width:520px;margin:auto;border:1px solid #ccd5e2;border-radius:14px;padding:22px}h2{text-align:center;color:#173b68}.r{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed #ddd}@media print{button{display:none}}</style><div class="box"><h2>${esc(o.name||'DhanLaxmi Library')}</h2><p style="text-align:center">Fee Payment Receipt</p><div class="r"><span>Student</span><b>${esc(s.name)}</b></div><div class="r"><span>Mobile</span><b>${esc(s.phone)}</b></div><div class="r"><span>Paid Amount</span><b>${money(p?.amount||0)}</b></div><div class="r"><span>Date</span><b>${fmt(p?.date)}</b></div><div class="r"><span>Seat</span><b>Cabin ${s.cabin}, Seat ${s.seat}</b></div><div class="r"><span>Outstanding Fees</span><b>${money(due(s))}</b></div><div class="r"><span>Valid Until</span><b>${fmt(s.expiry)}</b></div><p style="text-align:center"><button onclick="window.print()">Save as PDF / Print</button></p></div></html>`;let w=window.open('','_blank');if(!w){alert('Please allow pop-ups in Safari to open the receipt.');return}w.document.write(page);w.document.close()}
+function deleteStudent(id){if(!confirm('Are you sure you want to delete this student?'))return;data.students=data.students.filter(s=>s.id!==id);save();closeModal()}
+function saveOwner(){data.owner={name:document.getElementById('owner-name').value.trim()||'DhanLaxmi Library',phone:document.getElementById('owner-phone').value.trim()};save();alert('Owner profile saved.')}
+function exportBackup(){let b=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='DhanLaxmi-Library-Backup.json';a.click();URL.revokeObjectURL(u)}
+function importBackup(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!Array.isArray(x.students)||!Array.isArray(x.payments))throw 0;if(!confirm('This will replace the current data with the backup. Continue?'))return;data=x;save();alert('Backup restored successfully.')}catch(_){alert('This backup file is invalid.')}};r.readAsText(f);e.target.value=''}
+async function hashPin(p){let d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(p));return [...new Uint8Array(d)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+async function setPin(){let p=document.getElementById('new-pin').value;if(!/^\d{4,12}$/.test(p)){alert('Enter a PIN between 4 and 12 digits.');return}localStorage.setItem('dhanlaxmi-pin-hash',await hashPin(p));document.getElementById('new-pin').value='';alert('PIN saved successfully.')}
+async function unlockApp(){let p=document.getElementById('login-pin').value,h=localStorage.getItem('dhanlaxmi-pin-hash'),ok=h?(await hashPin(p))===h:p==='0000';if(!ok){document.getElementById('login-error').textContent='Incorrect PIN';return}document.getElementById('login-screen').style.display='none'}
+function lockApp(){document.getElementById('login-pin').value='';document.getElementById('login-error').textContent='';document.getElementById('login-message').textContent=localStorage.getItem('dhanlaxmi-pin-hash')?'Enter your PIN':'Your first-time PIN is 0000. Please change it after logging in.';document.getElementById('login-screen').style.display='flex'}
+render();lockApp();if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script></body></html>

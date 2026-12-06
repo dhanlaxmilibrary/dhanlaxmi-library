@@ -5,6 +5,7 @@
   "display": "standalone",
   "background_color": "#f3f6fb",
   "theme_color": "#173b68",
+  "description": "DhanLaxmi Library Self Study Management",
   "icons": [
     {
       "src": "icon-192.png",
@@ -16,6 +17,5 @@
       "sizes": "512x512",
       "type": "image/png"
     }
-  ],
-  "description": "DhanLaxmi Library — Self Study Library Management"
+  ]
 }

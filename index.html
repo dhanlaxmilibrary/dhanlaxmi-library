@@ -1,176 +1,150 @@
 <!doctype html>
 <html lang="hi">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#173b68">
-  <meta name="description" content="DhanLaxmi Library self study library management">
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="apple-touch-icon" href="icon-192.png">
-  <title>DhanLaxmi Library</title>
-  <style>
-    :root{--navy:#173b68;--blue:#24558c;--bg:#f3f6fb;--card:#fff;--text:#172235;--muted:#718096;--green:#16865b;--red:#c43e48;--line:#e5eaf1}
-    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
-    header{background:linear-gradient(135deg,var(--navy),#2b659c);color:white;padding:22px 18px 24px;border-radius:0 0 24px 24px}
-    header h1{font-size:24px;margin:0 0 5px}header p{margin:0;color:#d9e7f7;font-size:13px}
-    main{padding:16px 14px 94px;max-width:760px;margin:auto}
-    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
-    .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px;box-shadow:0 3px 12px #19385c0a}
-    .stat small{color:var(--muted);display:block;font-size:12px}.stat strong{font-size:23px;display:block;margin-top:7px}
-    .section-title{font-size:17px;margin:20px 2px 11px;font-weight:750}
-    .cabin-row{margin:12px 0}.cabin-head{display:flex;justify-content:space-between;font-size:13px;margin-bottom:7px}
-    .bar{height:8px;background:#e8edf4;border-radius:10px;overflow:hidden}.bar span{display:block;height:100%;background:#2b659c;border-radius:10px}
-    nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 4px calc(9px + env(safe-area-inset-bottom));z-index:5}
-    nav button{border:0;background:none;color:#718096;font-size:11px;padding:5px 8px;display:flex;flex-direction:column;align-items:center;gap:3px}
-    nav button b{font-size:19px;font-weight:500}nav button.active{color:var(--blue);font-weight:700}
-    .toolbar{display:flex;gap:9px;align-items:center;margin:14px 0}
-    input,select,textarea{width:100%;padding:12px;border:1px solid #dce3ed;border-radius:10px;background:#fff;color:var(--text);font:inherit;font-size:14px}
-    textarea{min-height:68px;resize:vertical}.btn{border:0;border-radius:10px;background:var(--blue);color:#fff;padding:12px 15px;font-weight:650;font-size:14px;cursor:pointer}.btn.secondary{background:#eaf0f8;color:var(--blue)}.btn.danger{background:#fff0f0;color:var(--red)}
-    .toolbar .btn{white-space:nowrap}.student{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
-    .student:last-child{border:0}.student-name{font-weight:700}.sub{font-size:12px;color:var(--muted);margin-top:4px}.pill{font-size:11px;padding:5px 8px;border-radius:20px;background:#e8f7ef;color:var(--green);white-space:nowrap}.pill.expired{background:#fff0f0;color:var(--red)}
-    .seat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.seat{border-radius:11px;padding:13px 5px;text-align:center;background:#eaf7ef;color:var(--green);font-size:12px}.seat.booked{background:#e8effa;color:var(--blue)}.seat strong{display:block;font-size:16px;margin-bottom:4px}
-    .hidden{display:none!important}.empty{text-align:center;padding:28px 10px;color:var(--muted);font-size:14px}
-    .modal{position:fixed;inset:0;background:#0b1b2c88;z-index:10;display:flex;align-items:flex-end;justify-content:center}.sheet{background:var(--bg);width:100%;max-width:650px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px 16px calc(22px + env(safe-area-inset-bottom))}
-    .sheet h2{margin:0 0 15px;font-size:19px}.field{margin:11px 0}.field label{display:block;font-size:12px;color:var(--muted);margin:0 0 6px}.form-actions{display:flex;gap:9px;margin-top:16px}.form-actions button{flex:1}
-    .payment-row{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}.muted{color:var(--muted)}
-    .notice{font-size:12px;color:var(--muted);line-height:1.5;margin-top:16px}
-    @media(min-width:600px){.grid{grid-template-columns:repeat(4,1fr)}.seat-grid{grid-template-columns:repeat(4,1fr)}.modal{align-items:center}.sheet{border-radius:20px}}
-  </style>
-</head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#173b68"><meta name="description" content="DhanLaxmi Library Management">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
+<title>DhanLaxmi Library</title>
+<style>
+:root{--navy:#173b68;--blue:#24558c;--gold:#d8ad48;--bg:#f3f6fb;--card:#fff;--text:#172235;--muted:#718096;--green:#16865b;--red:#c43e48;--line:#e5eaf1}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+header{background:linear-gradient(135deg,#102b50,#2b659c);color:#fff;padding:18px 18px 22px;border-radius:0 0 24px 24px;display:flex;align-items:center;gap:13px}
+header img{width:64px;height:64px;object-fit:cover;border-radius:15px;border:2px solid #d8ad48}header h1{font-size:22px;margin:0 0 4px}header p{margin:0;color:#d9e7f7;font-size:12px}
+main{padding:15px 14px 100px;max-width:780px;margin:auto}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:0 3px 12px #19385c0a}
+.stat small{color:var(--muted);display:block;font-size:12px}.stat strong{font-size:22px;display:block;margin-top:7px}
+.section-title{font-size:17px;margin:19px 2px 10px;font-weight:750}.cabin-row{margin:12px 0}.cabin-head{display:flex;justify-content:space-between;font-size:13px;margin-bottom:7px}.bar{height:8px;background:#e8edf4;border-radius:10px;overflow:hidden}.bar span{display:block;height:100%;background:#2b659c;border-radius:10px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 2px calc(8px + env(safe-area-inset-bottom));z-index:5}
+nav button{border:0;background:none;color:#718096;font-size:10px;padding:4px;display:flex;flex-direction:column;align-items:center;gap:3px}nav button b{font-size:18px;font-weight:500}nav button.active{color:var(--blue);font-weight:700}
+.toolbar{display:flex;gap:8px;align-items:center;margin:13px 0}input,select,textarea{width:100%;padding:11px;border:1px solid #dce3ed;border-radius:10px;background:#fff;color:var(--text);font:inherit;font-size:14px}
+textarea{min-height:65px;resize:vertical}.btn{border:0;border-radius:10px;background:var(--blue);color:#fff;padding:11px 13px;font-weight:650;font-size:13px;cursor:pointer}.btn.secondary{background:#eaf0f8;color:var(--blue)}.btn.danger{background:#fff0f0;color:var(--red)}.btn.green{background:#e8f7ef;color:var(--green)}
+.toolbar .btn{white-space:nowrap}.student{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}.student:last-child{border:0}.student-name{font-weight:700}.sub{font-size:12px;color:var(--muted);margin-top:4px}.avatar{width:48px;height:48px;object-fit:cover;border-radius:50%;background:#eaf0f8;flex-shrink:0}.pill{font-size:11px;padding:5px 8px;border-radius:20px;background:#e8f7ef;color:var(--green);white-space:nowrap}.pill.expired,.pill.pending{background:#fff0f0;color:var(--red)}.pill.partial{background:#fff6df;color:#946b09}
+.seat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.seat{border-radius:11px;padding:12px 4px;text-align:center;background:#eaf7ef;color:var(--green);font-size:11px}.seat.booked{background:#e8effa;color:var(--blue)}.seat strong{display:block;font-size:16px;margin-bottom:4px}
+.hidden{display:none!important}.empty{text-align:center;padding:24px 8px;color:var(--muted);font-size:13px}.modal{position:fixed;inset:0;background:#0b1b2c88;z-index:10;display:flex;align-items:flex-end;justify-content:center}.sheet{background:var(--bg);width:100%;max-width:660px;max-height:94vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px 15px calc(22px + env(safe-area-inset-bottom))}
+.sheet h2{margin:0 0 13px;font-size:19px}.field{margin:10px 0}.field label{display:block;font-size:12px;color:var(--muted);margin:0 0 6px}.form-actions{display:flex;gap:8px;margin-top:14px}.form-actions button{flex:1}.payment-row{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}.muted{color:var(--muted)}.notice{font-size:12px;color:var(--muted);line-height:1.5;margin-top:14px}
+.photo-preview{width:84px;height:84px;border-radius:50%;object-fit:cover;background:#eaf0f8;display:block;margin:6px 0}.seg{display:flex;gap:7px;flex-wrap:wrap}.seg label{border:1px solid #dce3ed;background:white;padding:9px 11px;border-radius:9px;font-size:13px}.seg input{width:auto;margin-right:5px}
+@media(min-width:600px){.grid{grid-template-columns:repeat(4,1fr)}.seat-grid{grid-template-columns:repeat(4,1fr)}.modal{align-items:center}.sheet{border-radius:20px}}
+</style></head>
 <body>
-<header><h1>DhanLaxmi Library</h1><p>Self Study Library Management</p></header>
+<header><img src="icon-192.png" alt="DhanLaxmi logo"><div><h1 id="brand-title">DhanLaxmi Library</h1><p>Self Study Library Management</p><p id="brand-phone"></p></div></header>
 <main>
-  <section id="dashboard">
-    <div class="grid" id="stats"></div>
-    <div class="section-title">केबिन की स्थिति</div>
-    <div class="card" id="cabin-summary"></div>
-    <div class="section-title">नवीनीकरण रिमाइंडर</div><div class="card" id="expiry-reminders"></div>
-    <div class="section-title">हाल के पेमेंट</div><div class="card" id="recent-payments"></div>
-  </section>
-  <section id="students" class="hidden">
-    <div class="toolbar"><input id="search" placeholder="नाम, मोबाइल या सीट से खोजें"><button class="btn" onclick="openStudentForm()">+ नया</button></div>
-    <div class="card" id="student-list"></div>
-  </section>
-  <section id="seats" class="hidden">
-    <div class="section-title">सीट मैनेजमेंट — कुल 30 सीट</div>
-    <div id="seat-map"></div>
-  </section>
-  <section id="payments" class="hidden">
-    <div class="section-title">पेमेंट हिस्ट्री</div>
-    <div class="card"><div id="payment-list"></div></div>
-  </section>
-  <section id="settings" class="hidden">
-    <div class="section-title">मालिक की जानकारी</div><div class="card">
-      <div class="field"><label>लाइब्रेरी / मालिक का नाम</label><input id="owner-name" placeholder="DhanLaxmi Library"></div>
-      <div class="field"><label>मोबाइल नंबर</label><input id="owner-phone" inputmode="tel" placeholder="मोबाइल नंबर"></div><button class="btn" onclick="saveOwner()">जानकारी सेव करें</button></div>
-    <div class="section-title">डेटा बैकअप</div><div class="card"><p class="muted" style="font-size:13px">विद्यार्थी और पेमेंट का बैकअप डाउनलोड या इम्पोर्ट करें।</p>
-      <div class="form-actions"><button class="btn" onclick="exportBackup()">बैकअप डाउनलोड</button><button class="btn secondary" onclick="document.getElementById('backup-file').click()">बैकअप इम्पोर्ट</button></div>
-      <input id="backup-file" type="file" accept="application/json,.json" class="hidden" onchange="importBackup(event)"></div>
-    <div class="section-title">लॉगिन सुरक्षा</div><div class="card"><p class="muted" style="font-size:13px">ऐप खोलने के लिए 4 से 12 अंकों का स्थानीय पासकोड सेट करें।</p>
-      <div class="field"><label>नया पासकोड</label><input id="new-pin" type="password" inputmode="numeric" maxlength="12" placeholder="नया पासकोड"></div>
-      <button class="btn" onclick="setPin()">पासकोड सेव करें</button> <button class="btn secondary" onclick="lockApp()">अभी लॉक करें</button></div>
-    <p class="notice">PIN केवल इसी डिवाइस पर स्थानीय लॉक है, ऑनलाइन अकाउंट सुरक्षा नहीं। डेटा दूसरे डिवाइस पर अपने आप सिंक नहीं होता।</p>
-  </section>
-</main>
+<section id="dashboard">
+<div class="grid" id="stats"></div>
+<div class="section-title">केबिन की स्थिति</div><div class="card" id="cabin-summary"></div>
+<div class="section-title">फीस और नवीनीकरण रिमाइंडर</div><div class="card" id="expiry-reminders"></div>
+<div class="section-title">हाल के पेमेंट</div><div class="card" id="recent-payments"></div>
+</section>
+<section id="students" class="hidden">
+<div class="toolbar"><input id="search" placeholder="नाम, मोबाइल या सीट से खोजें"><button class="btn" onclick="openStudentForm()">+ नया</button></div>
+<div class="toolbar"><select id="student-filter" onchange="renderStudents()"><option value="all">सभी विद्यार्थी</option><option value="paid">फीस जमा</option><option value="partial">आंशिक फीस</option><option value="pending">फीस बाकी</option><option value="expired">समाप्त सदस्यता</option></select></div>
+<div class="card" id="student-list"></div>
+</section>
+<section id="seats" class="hidden"><div class="section-title">सीट मैनेजमेंट — कुल 30 सीट</div><div id="seat-map"></div></section>
+<section id="payments" class="hidden"><div class="section-title">पेमेंट हिस्ट्री</div><div class="card"><div id="payment-list"></div></div></section>
+<section id="settings" class="hidden">
+<div class="section-title">मालिक की जानकारी</div><div class="card">
+<div class="field"><label>लाइब्रेरी / मालिक का नाम</label><input id="owner-name" placeholder="DhanLaxmi Library"></div>
+<div class="field"><label>मोबाइल नंबर</label><input id="owner-phone" inputmode="tel" placeholder="मोबाइल नंबर"></div>
+<button class="btn" onclick="saveOwner()">जानकारी सेव करें</button></div>
+<div class="section-title">डेटा बैकअप</div><div class="card"><p class="muted" style="font-size:13px">समय-समय पर बैकअप डाउनलोड करके सुरक्षित रखें।</p><div class="form-actions"><button class="btn" onclick="exportBackup()">बैकअप डाउनलोड</button><button class="btn secondary" onclick="document.getElementById('backup-file').click()">बैकअप इम्पोर्ट</button></div><input id="backup-file" type="file" accept="application/json,.json" class="hidden" onchange="importBackup(event)"></div>
+<div class="section-title">लॉगिन सुरक्षा</div><div class="card"><div class="field"><label>नया PIN (4–12 अंक)</label><input id="new-pin" type="password" inputmode="numeric" maxlength="12" placeholder="नया PIN"></div><button class="btn" onclick="setPin()">PIN सेव करें</button> <button class="btn secondary" onclick="lockApp()">अभी लॉक करें</button></div>
+<p class="notice">यह PIN इसी डिवाइस का स्थानीय लॉक है। अभी डेटा इसी iPhone में रहता है। असली ऑनलाइन बैकअप/मल्टी-डिवाइस सिंक के लिए अलग सुरक्षित सर्वर कनेक्शन सेट करना होगा।</p>
+</section></main>
 <nav>
-  <button class="active" data-tab="dashboard" onclick="showTab('dashboard')"><b>⌂</b>होम</button>
-  <button data-tab="students" onclick="showTab('students')"><b>♙</b>विद्यार्थी</button>
-  <button data-tab="seats" onclick="showTab('seats')"><b>▦</b>सीट</button>
-  <button data-tab="payments" onclick="showTab('payments')"><b>₹</b>पेमेंट</button>
-  <button data-tab="settings" onclick="showTab('settings')"><b>⚙</b>सेटिंग</button>
+<button class="active" data-tab="dashboard" onclick="showTab('dashboard')"><b>⌂</b>होम</button>
+<button data-tab="students" onclick="showTab('students')"><b>♙</b>विद्यार्थी</button>
+<button data-tab="seats" onclick="showTab('seats')"><b>▦</b>सीट</button>
+<button data-tab="payments" onclick="showTab('payments')"><b>₹</b>पेमेंट</button>
+<button data-tab="settings" onclick="showTab('settings')"><b>⚙</b>सेटिंग</button>
 </nav>
 <div id="modal" class="modal hidden" onclick="if(event.target===this)closeModal()"><div class="sheet" id="sheet"></div></div>
-<div id="login-screen" style="position:fixed;inset:0;background:#f3f6fb;z-index:30;display:none;align-items:center;justify-content:center;padding:24px"><div class="card" style="width:100%;max-width:390px;text-align:center"><div style="font-size:38px">📚</div><h2>DhanLaxmi Library</h2><p id="login-message" class="muted" style="font-size:13px"></p><input id="login-pin" type="password" inputmode="numeric" placeholder="पासकोड" style="margin:12px 0"><button class="btn" style="width:100%" onclick="unlockApp()">लॉगिन करें</button><p id="login-error" style="color:#c43e48;font-size:12px"></p></div></div>
+<div id="login-screen" style="position:fixed;inset:0;background:#f3f6fb;z-index:30;display:none;align-items:center;justify-content:center;padding:24px"><div class="card" style="width:100%;max-width:390px;text-align:center"><img src="icon-192.png" style="width:76px;height:76px;border-radius:18px"><h2>DhanLaxmi Library</h2><p id="login-message" class="muted" style="font-size:13px"></p><input id="login-pin" type="password" inputmode="numeric" placeholder="PIN" style="margin:12px 0"><button class="btn" style="width:100%" onclick="unlockApp()">लॉगिन करें</button><p id="login-error" style="color:#c43e48;font-size:12px"></p></div></div>
 <script>
-const CABINS={A:6,B:5,C:6,D:8,E:5};
-const KEY='dhanlaxmi-library-v1';
+const CABINS={A:6,B:5,C:6,D:8,E:5},KEY='dhanlaxmi-library-v1';
 let data=loadData();
-function loadData(){try{return JSON.parse(localStorage.getItem(KEY))||{students:[],payments:[],owner:{name:'DhanLaxmi Library',phone:''}}}catch(e){return {students:[],payments:[]}}}
+function loadData(){try{let d=JSON.parse(localStorage.getItem(KEY));if(!d||!Array.isArray(d.students))d={students:[],payments:[],owner:{name:'DhanLaxmi Library',phone:''}};d.payments=d.payments||[];d.owner=d.owner||{name:'DhanLaxmi Library',phone:''};d.students=d.students.map(s=>{let fee=Number(s.fee||0),legacy=s.paidThisCycle===undefined;return {...s,paidThisCycle:Number(s.paidThisCycle??(legacy?fee:0)),membershipPaid:s.membershipPaid??legacy,cycleSettled:s.cycleSettled??legacy,photo:s.photo||'',fee}});return d}catch(e){return {students:[],payments:[],owner:{name:'DhanLaxmi Library',phone:''}}}}
 function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
 function today(){let d=new Date();d.setHours(0,0,0,0);return d}
-function dateISO(d){return new Date(d).toISOString().slice(0,10)}
-function addMonth(date){let d=new Date(date+'T12:00:00');let day=d.getDate();d.setMonth(d.getMonth()+1);if(d.getDate()<day)d.setDate(0);return dateISO(d)}
-function fmt(date){return new Date(date+'T12:00:00').toLocaleDateString('hi-IN',{day:'numeric',month:'short',year:'numeric'})}
-function active(s){return s.expiry>=dateISO(today())}
+function iso(d){let x=new Date(d);return new Date(x.getTime()-x.getTimezoneOffset()*60000).toISOString().slice(0,10)}
+function addMonth(date){let d=new Date(date+'T12:00:00'),day=d.getDate();d.setMonth(d.getMonth()+1);if(d.getDate()<day)d.setDate(0);return iso(d)}
+function fmt(date){return date?new Date(date+'T12:00:00').toLocaleDateString('hi-IN',{day:'numeric',month:'short',year:'numeric'}):'—'}
+function active(s){return !!s.expiry&&s.expiry>=iso(today())}
+function due(s){if(s.cycleSettled&&s.expiry&&s.expiry<iso(today())){s.cycleSettled=false;s.paidThisCycle=0}return s.cycleSettled?0:Math.max(0,Number(s.fee||0)-Number(s.paidThisCycle||0))}
+function feeStatus(s){let d=due(s);return d<=0?'paid':s.paidThisCycle>0?'partial':'pending'}
 function money(n){return '₹'+Number(n||0).toLocaleString('en-IN')}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function showTab(tab){document.querySelectorAll('main>section').forEach(x=>x.classList.add('hidden'));document.getElementById(tab).classList.remove('hidden');document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===tab));render()}
-function render(){renderDashboard();renderStudents();renderSeats();renderPayments();const o=data.owner||{name:'DhanLaxmi Library',phone:''};const n=document.getElementById('owner-name'),p=document.getElementById('owner-phone');if(n&&document.activeElement!==n)n.value=o.name||'DhanLaxmi Library';if(p&&document.activeElement!==p)p.value=o.phone||'';}
+function showTab(t){document.querySelectorAll('main>section').forEach(x=>x.classList.add('hidden'));document.getElementById(t).classList.remove('hidden');document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===t));render()}
+function render(){renderDashboard();renderStudents();renderSeats();renderPayments();let o=data.owner||{};let n=document.getElementById('owner-name'),p=document.getElementById('owner-phone');if(n&&document.activeElement!==n)n.value=o.name||'DhanLaxmi Library';if(p&&document.activeElement!==p)p.value=o.phone||'';document.getElementById('brand-title').textContent=o.name||'DhanLaxmi Library';document.getElementById('brand-phone').textContent=o.phone||''}
 function renderDashboard(){
- const activeCount=data.students.filter(active).length, expired=data.students.length-activeCount;
- const month=new Date().toISOString().slice(0,7);
- const total=data.payments.filter(p=>p.date.slice(0,7)===month).reduce((a,p)=>a+Number(p.amount),0);
- document.getElementById('stats').innerHTML=[
-  ['कुल विद्यार्थी',data.students.length],['चालू विद्यार्थी',activeCount],['समाप्त',expired],['मासिक कलेक्शन',money(total)]
- ].map(([a,b])=>`<div class="card stat"><small>${a}</small><strong>${b}</strong></div>`).join('');
- document.getElementById('cabin-summary').innerHTML=Object.entries(CABINS).map(([c,n])=>{let used=data.students.filter(s=>s.cabin===c&&active(s)).length;return `<div class="cabin-row"><div class="cabin-head"><b>Cabin ${c}</b><span>${used} / ${n} सीट बुक</span></div><div class="bar"><span style="width:${used/n*100}%"></span></div></div>`}).join('');
- let recent=[...data.payments].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,4);
- const reminders=data.students.filter(s=>Math.ceil((new Date(s.expiry+'T12:00:00')-today())/86400000)<=7).sort((a,b)=>a.expiry.localeCompare(b.expiry));
- document.getElementById('expiry-reminders').innerHTML=reminders.length?reminders.map(s=>{let days=Math.ceil((new Date(s.expiry+'T12:00:00')-today())/86400000);return `<div class="payment-row"><div><b>${esc(s.name)}</b><div class="sub">${days<0?'समाप्त हो चुकी':days===0?'आज समाप्त होगी':days+' दिन में समाप्त होगी'} · ${fmt(s.expiry)}</div></div><button class="btn secondary" style="padding:8px 10px" onclick="studentDetail('${s.id}')">देखें</button></div>`}).join(''):'<div class="empty">अगले 7 दिनों में कोई रिमाइंडर नहीं।</div>';
+ let activeN=data.students.filter(active).length,expired=data.students.length-activeN,month=iso(today()).slice(0,7);
+ let coll=data.payments.filter(p=>p.date?.slice(0,7)===month).reduce((a,p)=>a+Number(p.amount||0),0);
+ let pending=data.students.reduce((a,s)=>a+due(s),0);
+ document.getElementById('stats').innerHTML=[['कुल विद्यार्थी',data.students.length],['चालू विद्यार्थी',activeN],['समाप्त',expired],['मासिक कलेक्शन',money(coll)],['बाकी फीस',money(pending)]].map(x=>`<div class="card stat"><small>${x[0]}</small><strong>${x[1]}</strong></div>`).join('');
+ document.getElementById('cabin-summary').innerHTML=Object.entries(CABINS).map(([c,n])=>{let used=Array.from({length:n},(_,i)=>data.students.some(s=>s.cabin===c&&s.seat===i+1&&active(s))).filter(Boolean).length;return `<div class="cabin-row"><div class="cabin-head"><b>Cabin ${c}</b><span>${used}/${n} सीट बुक</span></div><div class="bar"><span style="width:${used/n*100}%"></span></div></div>`}).join('');
+ let alerts=data.students.filter(s=>!active(s)||Math.ceil((new Date((s.expiry||'2000-01-01')+'T12:00:00')-today())/86400000)<=7||due(s)>0).sort((a,b)=>(a.expiry||'').localeCompare(b.expiry||''));
+ document.getElementById('expiry-reminders').innerHTML=alerts.length?alerts.map(s=>{let days=s.expiry?Math.ceil((new Date(s.expiry+'T12:00:00')-today())/86400000):-999;let msg=!active(s)?'सदस्यता समाप्त':days<=7?`${Math.max(0,days)} दिन में समाप्त`:'फीस बाकी';return `<div class="payment-row"><div><b>${esc(s.name)}</b><div class="sub">${msg} · बाकी ${money(due(s))}</div></div><button class="btn secondary" onclick="studentDetail('${s.id}')">देखें</button></div>`}).join(''):'<div class="empty">कोई रिमाइंडर नहीं</div>';
+ let recent=[...data.payments].sort((a,b)=>(b.date||'').localeCompare(a.date||'')).slice(0,4);
  document.getElementById('recent-payments').innerHTML=recent.length?recent.map(p=>`<div class="payment-row"><div><b>${esc(p.name)}</b><div class="sub">${fmt(p.date)}</div></div><b>${money(p.amount)}</b></div>`).join(''):'<div class="empty">अभी कोई पेमेंट नहीं</div>';
 }
 function renderStudents(){
- const q=(document.getElementById('search')?.value||'').toLowerCase();
- let list=data.students.filter(s=>s.name.toLowerCase().includes(q)||s.phone.includes(q)||(`cabin ${s.cabin} seat ${s.seat}`).includes(q)||(`${s.cabin} ${s.seat}`).toLowerCase().includes(q));
- document.getElementById('student-list').innerHTML=list.length?list.map(s=>`<div class="student"><div onclick="studentDetail('${s.id}')" style="flex:1;cursor:pointer"><div class="student-name">${esc(s.name)}</div><div class="sub">${esc(s.phone)} · Cabin ${s.cabin}, Seat ${s.seat}</div><div class="sub">समाप्ति: ${fmt(s.expiry)}</div></div><span class="pill ${active(s)?'':'expired'}">${active(s)?'चालू':'समाप्त'}</span></div>`).join(''):'<div class="empty">कोई विद्यार्थी नहीं मिला। + नया से जोड़ें।</div>';
+ let q=(document.getElementById('search')?.value||'').toLowerCase(),filter=document.getElementById('student-filter')?.value||'all';
+ let list=data.students.filter(s=>(s.name.toLowerCase().includes(q)||String(s.phone).includes(q)||`${s.cabin} ${s.seat}`.toLowerCase().includes(q))&&(filter==='all'||(filter==='expired'?!active(s):feeStatus(s)===filter)));
+ document.getElementById('student-list').innerHTML=list.length?list.map(s=>`<div class="student"><img class="avatar" src="${s.photo||'icon-192.png'}"><div style="flex:1;min-width:0" onclick="studentDetail('${s.id}')"><div class="student-name">${esc(s.name)}</div><div class="sub">${esc(s.phone)} · Cabin ${s.cabin}, Seat ${s.seat}</div><div class="sub">बाकी: ${money(due(s))} · समाप्ति: ${fmt(s.expiry)}</div></div><span class="pill ${feeStatus(s)}">${feeStatus(s)==='paid'?'जमा':feeStatus(s)==='partial'?'आंशिक':'बाकी'}</span></div>`).join(''):'<div class="empty">कोई विद्यार्थी नहीं मिला। + नया से जोड़ें।</div>';
 }
-function renderSeats(){
- document.getElementById('seat-map').innerHTML=Object.entries(CABINS).map(([c,n])=>`<div class="section-title">Cabin ${c} <span class="muted">(${n} सीट)</span></div><div class="card seat-grid">${Array.from({length:n},(_,i)=>{let no=i+1,s=data.students.find(x=>x.cabin===c&&x.seat===no&&active(x));return `<div class="seat ${s?'booked':''}"><strong>${no}</strong>${s?esc(s.name):'खाली'}</div>`}).join('')}</div>`).join('');
-}
-function renderPayments(){
- let list=[...data.payments].sort((a,b)=>b.date.localeCompare(a.date));
- document.getElementById('payment-list').innerHTML=list.length?list.map(p=>`<div class="payment-row"><div><b>${esc(p.name)}</b><div class="sub">${fmt(p.date)} · ${esc(p.note||'फीस')}</div></div><b>${money(p.amount)}</b></div>`).join(''):'<div class="empty">अभी कोई पेमेंट रिकॉर्ड नहीं है</div>';
-}
+function renderSeats(){document.getElementById('seat-map').innerHTML=Object.entries(CABINS).map(([c,n])=>`<div class="section-title">Cabin ${c} (${n} सीट)</div><div class="card seat-grid">${Array.from({length:n},(_,i)=>{let no=i+1,s=data.students.find(x=>x.cabin===c&&x.seat===no&&active(x));return `<div class="seat ${s?'booked':''}"><strong>${no}</strong>${s?esc(s.name):'खाली'}</div>`}).join('')}</div>`).join('')}
+function renderPayments(){let a=[...data.payments].sort((x,y)=>(y.date||'').localeCompare(x.date||''));document.getElementById('payment-list').innerHTML=a.length?a.map(p=>`<div class="payment-row"><div><b>${esc(p.name)}</b><div class="sub">${fmt(p.date)} · ${esc(p.note||'फीस')}</div></div><b>${money(p.amount)}</b></div>`).join(''):'<div class="empty">अभी कोई पेमेंट रिकॉर्ड नहीं</div>'}
 document.getElementById('search').addEventListener('input',renderStudents);
-function openModal(content){document.getElementById('sheet').innerHTML=content;document.getElementById('modal').classList.remove('hidden')}
+function openModal(x){document.getElementById('sheet').innerHTML=x;document.getElementById('modal').classList.remove('hidden')}
 function closeModal(){document.getElementById('modal').classList.add('hidden')}
 function openStudentForm(id=null){
- let s=data.students.find(x=>x.id===id)||{name:'',phone:'',address:'',cabin:'A',seat:1,fee:500,start:dateISO(today()),expiry:''};
- openModal(`<h2>${id?'विद्यार्थी एडिट करें':'नया विद्यार्थी जोड़ें'}</h2>
- <form id="student-form">
+ let old=data.students.find(x=>x.id===id),s=old||{name:'',phone:'',address:'',cabin:'A',seat:1,fee:500,paidThisCycle:0,start:iso(today()),expiry:addMonth(iso(today())),photo:''};
+ openModal(`<h2>${id?'विद्यार्थी एडिट करें':'नया विद्यार्थी जोड़ें'}</h2><form id="student-form">
+ <div class="field"><label>विद्यार्थी की फोटो</label><input name="photoFile" id="photo-file" type="file" accept="image/*"><img id="photo-preview" class="photo-preview" src="${s.photo||'icon-192.png'}"></div>
  <div class="field"><label>पूरा नाम</label><input name="name" required value="${esc(s.name)}"></div>
  <div class="field"><label>मोबाइल नंबर</label><input name="phone" inputmode="numeric" required value="${esc(s.phone)}"></div>
- <div class="field"><label>पता</label><textarea name="address">${esc(s.address)}</textarea></div>
+ <div class="field"><label>पूरा पता</label><textarea name="address">${esc(s.address)}</textarea></div>
  <div class="field"><label>केबिन</label><select name="cabin" id="cabin-select">${Object.keys(CABINS).map(c=>`<option ${s.cabin===c?'selected':''}>${c}</option>`).join('')}</select></div>
  <div class="field"><label>सीट नंबर</label><select name="seat" id="seat-select"></select></div>
  <div class="field"><label>मासिक फीस (₹)</label><input name="fee" type="number" min="1" required value="${s.fee}"></div>
+ ${id?'':`<div class="field"><label>फीस की स्थिति</label><div class="seg"><label><input type="radio" name="paymode" value="paid" checked> पूरी जमा</label><label><input type="radio" name="paymode" value="partial"> कुछ जमा</label><label><input type="radio" name="paymode" value="pending"> बाकी</label></div></div><div class="field" id="initial-paid-wrap"><label>अभी जमा राशि (₹)</label><input name="initialPaid" id="initial-paid" type="number" min="0" value="${s.fee}"></div>`}
  <div class="field"><label>शुरुआत की तारीख</label><input name="start" type="date" required value="${s.start}"></div>
  <div class="form-actions"><button type="button" class="btn secondary" onclick="closeModal()">रद्द</button><button class="btn">सेव करें</button></div></form>`);
- const cabin=document.getElementById('cabin-select'), seat=document.getElementById('seat-select');
+ const cabin=document.getElementById('cabin-select'),seat=document.getElementById('seat-select');
  function fillSeats(){let c=cabin.value;seat.innerHTML=Array.from({length:CABINS[c]},(_,i)=>`<option value="${i+1}" ${Number(s.seat)===i+1?'selected':''}>Seat ${i+1}</option>`).join('')}
  cabin.addEventListener('change',fillSeats);fillSeats();
- document.getElementById('student-form').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target),c=f.get('cabin'),n=Number(f.get('seat'));let occupied=data.students.some(x=>x.id!==id&&x.cabin===c&&x.seat===n&&active(x));if(occupied){alert('यह सीट पहले से बुक है।');return}
- let obj={id:id||crypto.randomUUID(),name:f.get('name').trim(),phone:f.get('phone').trim(),address:f.get('address').trim(),cabin:c,seat:n,fee:Number(f.get('fee')),start:f.get('start'),expiry:id?s.expiry:addMonth(f.get('start'))};
- if(id){data.students=data.students.map(x=>x.id===id?obj:x)}else{data.students.push(obj);data.payments.push({id:crypto.randomUUID(),name:obj.name,amount:obj.fee,date:obj.start,note:'पहली फीस'})}
+ const photoInput=document.getElementById('photo-file');photoInput.addEventListener('change',()=>{let f=photoInput.files[0];if(!f)return;let r=new FileReader();r.onload=()=>document.getElementById('photo-preview').src=r.result;r.readAsDataURL(f)});
+ if(!id){document.querySelectorAll('input[name="paymode"]').forEach(r=>r.addEventListener('change',()=>{let v=document.querySelector('input[name="paymode"]:checked').value,w=document.getElementById('initial-paid-wrap'),a=document.getElementById('initial-paid');w.classList.toggle('hidden',v==='pending');a.value=v==='paid'?document.querySelector('input[name="fee"]')?.value||s.fee:0}))}
+ document.getElementById('student-form').onsubmit=async e=>{e.preventDefault();let f=new FormData(e.target),c=f.get('cabin'),n=Number(f.get('seat'));let occupied=data.students.some(x=>x.id!==id&&x.cabin===c&&x.seat===n&&active(x));if(occupied){alert('यह सीट पहले से बुक है।');return}
+ let photo=s.photo||'';let file=photoInput.files[0];if(file){if(file.size>5*1024*1024){alert('फोटो 5 MB से छोटी रखें।');return}photo=await compressPhoto(file)}
+ let fee=Number(f.get('fee')),start=f.get('start'),paid=id?Number(s.paidThisCycle||0):Number(f.get('initialPaid')||0),mode=id?'':f.get('paymode');if(!id&&mode==='pending')paid=0;if(!id&&mode==='paid')paid=fee;paid=Math.min(fee,Math.max(0,paid));
+ let obj={...s,id:id||crypto.randomUUID(),name:f.get('name').trim(),phone:f.get('phone').trim(),address:f.get('address').trim(),cabin:c,seat:n,fee,start,expiry:id?s.expiry:addMonth(start),paidThisCycle:paid,membershipPaid:id?(s.membershipPaid??true):(paid>=fee),cycleSettled:id?(s.cycleSettled??true):(paid>=fee),photo};
+ if(id){data.students=data.students.map(x=>x.id===id?obj:x)}else{data.students.push(obj);if(paid>0)data.payments.push({id:crypto.randomUUID(),studentId:obj.id,name:obj.name,amount:paid,date:start,note:paid>=fee?'पहली फीस':'आंशिक पहली फीस'})}
  save();closeModal()};
 }
+function compressPhoto(file){return new Promise(resolve=>{let img=new Image(),url=URL.createObjectURL(file);img.onload=()=>{let c=document.createElement('canvas'),scale=Math.min(1,500/Math.max(img.width,img.height));c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);resolve(c.toDataURL('image/jpeg',.72))};img.onerror=()=>{URL.revokeObjectURL(url);resolve('')};img.src=url})}
 function studentDetail(id){
- let s=data.students.find(x=>x.id===id);if(!s)return;
- let history=data.payments.filter(p=>p.studentId===id||p.name===s.name).sort((a,b)=>b.date.localeCompare(a.date));
- openModal(`<h2>${esc(s.name)}</h2><div class="card"><div class="student-name">${esc(s.phone)}</div><div class="sub">${esc(s.address||'पता नहीं दिया')}</div><p>Cabin ${s.cabin}, Seat ${s.seat}</p><p>मासिक फीस: <b>${money(s.fee)}</b></p><p>समाप्ति तारीख: <b>${fmt(s.expiry)}</b></p><span class="pill ${active(s)?'':'expired'}">${active(s)?'चालू':'समाप्त'}</span></div>
- <div class="form-actions"><button class="btn" onclick="collectPayment('${id}')">फीस जमा करें</button><button class="btn secondary" onclick="openStudentForm('${id}')">एडिट</button></div>
- <div class="form-actions"><button class="btn secondary" onclick="shareReceipt('${id}')">रसीद शेयर</button><button class="btn danger" onclick="deleteStudent('${id}')">डिलीट</button></div>
- <div class="section-title">पेमेंट हिस्ट्री</div>${history.length?history.map(p=>`<div class="payment-row"><span>${fmt(p.date)}</span><b>${money(p.amount)}</b></div>`).join(''):'<div class="empty">पेमेंट हिस्ट्री उपलब्ध नहीं</div>'}`);
+ let s=data.students.find(x=>x.id===id);if(!s)return;let hist=data.payments.filter(p=>p.studentId===id||p.name===s.name).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+ openModal(`<h2>${esc(s.name)}</h2><div class="card"><div style="display:flex;gap:12px;align-items:center"><img class="avatar" style="width:70px;height:70px" src="${s.photo||'icon-192.png'}"><div><b>${esc(s.phone)}</b><div class="sub">${esc(s.address||'पता नहीं दिया')}</div></div></div><p>Cabin ${s.cabin}, Seat ${s.seat}</p><p>मासिक फीस: <b>${money(s.fee)}</b></p><p>इस महीने जमा: <b>${money(s.paidThisCycle)}</b> · बाकी: <b style="color:${due(s)>0?'#c43e48':'#16865b'}">${money(due(s))}</b></p><p>समाप्ति: <b>${fmt(s.expiry)}</b></p><span class="pill ${feeStatus(s)}">${feeStatus(s)==='paid'?'फीस जमा':feeStatus(s)==='partial'?'आंशिक फीस':'फीस बाकी'}</span></div>
+ <div class="form-actions"><button class="btn" onclick="collectPayment('${id}')">फीस जमा / Renewal</button><button class="btn secondary" onclick="openStudentForm('${id}')">प्रोफाइल एडिट</button></div>
+ <div class="form-actions"><button class="btn secondary" onclick="changeSeat('${id}')">सीट बदलें</button><button class="btn secondary" onclick="shareReceipt('${id}')">रसीद PDF</button></div>
+ <div class="form-actions"><button class="btn green" onclick="whatsappReminder('${id}')">WhatsApp रिमाइंडर</button><button class="btn danger" onclick="deleteStudent('${id}')">डिलीट</button></div>
+ <div class="section-title">पेमेंट हिस्ट्री</div>${hist.length?hist.map(p=>`<div class="payment-row"><span>${fmt(p.date)} · ${esc(p.note||'फीस')}</span><b>${money(p.amount)}</b></div>`).join(''):'<div class="empty">अभी कोई पेमेंट नहीं</div>'}`);
 }
 function collectPayment(id){
  let s=data.students.find(x=>x.id===id);if(!s)return;
- openModal(`<h2>फीस जमा करें</h2><p>${esc(s.name)}</p><form id="pay-form"><div class="field"><label>जमा राशि (₹)</label><input name="amount" type="number" min="1" required value="${s.fee}"></div><div class="field"><label>पेमेंट तारीख</label><input name="date" type="date" required value="${dateISO(today())}"></div><div class="form-actions"><button type="button" class="btn secondary" onclick="studentDetail('${id}')">रद्द</button><button class="btn">जमा करें</button></div></form>`);
- document.getElementById('pay-form').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target),date=f.get('date');s.expiry=addMonth(s.expiry>=date?s.expiry:date);s.start=date;data.payments.push({id:crypto.randomUUID(),studentId:id,name:s.name,amount:Number(f.get('amount')),date,note:'मासिक फीस'});save();studentDetail(id)};
+ openModal(`<h2>फीस जमा / Renewal</h2><p>${esc(s.name)} · वर्तमान बाकी ${money(due(s))}</p><form id="pay-form"><div class="field"><label>जमा राशि (₹)</label><input name="amount" type="number" min="1" required value="${due(s)||s.fee}"></div><div class="field"><label>पेमेंट तारीख</label><input name="date" type="date" required value="${iso(today())}"></div><div class="field"><label>नोट</label><input name="note" value="मासिक फीस / Renewal"></div><div class="form-actions"><button type="button" class="btn secondary" onclick="studentDetail('${id}')">रद्द</button><button class="btn">जमा करें</button></div></form>`);
+ document.getElementById('pay-form').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target),amount=Number(f.get('amount')),date=f.get('date');if(amount<=0)return;if(s.cycleSettled){s.paidThisCycle=0;s.cycleSettled=false;}s.paidThisCycle=Number(s.paidThisCycle||0)+amount;data.payments.push({id:crypto.randomUUID(),studentId:id,name:s.name,amount,date,note:f.get('note')||'फीस'});if(due(s)<=0){let base=s.membershipPaid?(s.expiry&&s.expiry>date?s.expiry:date):date;s.expiry=addMonth(base);s.start=date;s.membershipPaid=true;s.cycleSettled=true;s.paidThisCycle=Number(s.fee||0);}save();studentDetail(id)};
 }
+function changeSeat(id){let s=data.students.find(x=>x.id===id);if(!s)return;openModal(`<h2>सीट बदलें</h2><form id="seat-form"><div class="field"><label>केबिन</label><select name="cabin" id="move-cabin">${Object.keys(CABINS).map(c=>`<option ${s.cabin===c?'selected':''}>${c}</option>`).join('')}</select></div><div class="field"><label>सीट नंबर</label><select name="seat" id="move-seat"></select></div><div class="form-actions"><button type="button" class="btn secondary" onclick="studentDetail('${id}')">रद्द</button><button class="btn">सीट अपडेट करें</button></div></form>`);let c=document.getElementById('move-cabin'),n=document.getElementById('move-seat');function fill(){n.innerHTML=Array.from({length:CABINS[c.value]},(_,i)=>`<option value="${i+1}" ${s.seat===i+1&&s.cabin===c.value?'selected':''}>Seat ${i+1}</option>`).join('')}c.onchange=fill;fill();document.getElementById('seat-form').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target),cab=f.get('cabin'),seat=Number(f.get('seat'));if(data.students.some(x=>x.id!==id&&x.cabin===cab&&x.seat===seat&&active(x))){alert('यह सीट पहले से बुक है।');return}s.cabin=cab;s.seat=seat;save();studentDetail(id)}}
+function whatsappReminder(id){let s=data.students.find(x=>x.id===id),o=data.owner||{};let msg=`नमस्ते ${s.name}, DhanLaxmi Library की ओर से सूचना: आपकी फीस में ${money(due(s))} बाकी है और सदस्यता की समाप्ति तारीख ${fmt(s.expiry)} है। कृपया फीस जमा / Renewal करवाएँ। संपर्क: ${o.phone||''}`;let phone=String(s.phone||'').replace(/\D/g,'');let url=phone?`https://wa.me/91${phone}?text=${encodeURIComponent(msg)}`:`https://wa.me/?text=${encodeURIComponent(msg)}`;window.open(url,'_blank')}
+function shareReceipt(id){let s=data.students.find(x=>x.id===id),p=data.payments.filter(x=>x.studentId===id).sort((a,b)=>(b.date||'').localeCompare(a.date||''))[0],o=data.owner||{};let page=`<!doctype html><html lang="hi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>फीस रसीद</title><style>body{font-family:Arial;padding:22px;color:#172235}.box{max-width:520px;margin:auto;border:1px solid #ccd5e2;border-radius:14px;padding:22px}h2{text-align:center;color:#173b68}.r{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed #ddd}@media print{button{display:none}}</style><div class="box"><h2>${esc(o.name||'DhanLaxmi Library')}</h2><p style="text-align:center">फीस भुगतान रसीद</p><div class="r"><span>विद्यार्थी</span><b>${esc(s.name)}</b></div><div class="r"><span>मोबाइल</span><b>${esc(s.phone)}</b></div><div class="r"><span>जमा राशि</span><b>${money(p?.amount||0)}</b></div><div class="r"><span>तारीख</span><b>${fmt(p?.date)}</b></div><div class="r"><span>सीट</span><b>Cabin ${s.cabin}, Seat ${s.seat}</b></div><div class="r"><span>बाकी फीस</span><b>${money(due(s))}</b></div><div class="r"><span>वैधता</span><b>${fmt(s.expiry)}</b></div><p style="text-align:center"><button onclick="window.print()">PDF सेव / प्रिंट करें</button></p></div></html>`;let w=window.open('','_blank');if(!w){alert('Safari में pop-up की अनुमति दें।');return}w.document.write(page);w.document.close()}
 function deleteStudent(id){if(!confirm('क्या इस विद्यार्थी को डिलीट करना चाहते हैं?'))return;data.students=data.students.filter(s=>s.id!==id);save();closeModal()}
-function shareReceipt(id){let st=data.students.find(x=>x.id===id);let pay=data.payments.filter(x=>x.studentId===id||x.name===st.name).sort((a,b)=>b.date.localeCompare(a.date))[0];let owner=data.owner||{name:'DhanLaxmi Library',phone:''};let page=`<!doctype html><html lang="hi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>फीस रसीद</title><style>body{font-family:Arial,sans-serif;padding:22px;color:#172235}.box{max-width:520px;margin:auto;border:1px solid #ccd5e2;border-radius:14px;padding:22px}h2{text-align:center;color:#173b68}.r{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed #ddd}.foot{text-align:center;color:#68778b;margin-top:20px;font-size:12px}@media print{button{display:none}}</style><div class="box"><h2>${esc(owner.name||'DhanLaxmi Library')}</h2><p style="text-align:center">फीस भुगतान रसीद</p><div class="r"><span>विद्यार्थी</span><b>${esc(st.name)}</b></div><div class="r"><span>मोबाइल</span><b>${esc(st.phone)}</b></div><div class="r"><span>राशि</span><b>${money(pay?.amount||st.fee)}</b></div><div class="r"><span>तारीख</span><b>${fmt(pay?.date||st.start)}</b></div><div class="r"><span>सीट</span><b>Cabin ${st.cabin}, Seat ${st.seat}</b></div><div class="r"><span>वैधता</span><b>${fmt(st.expiry)} तक</b></div><div class="foot">धन्यवाद! ${owner.phone?'<br>संपर्क: '+esc(owner.phone):''}</div><p style="text-align:center"><button onclick="window.print()">PDF सेव / प्रिंट करें</button></p></div></html>`;const w=window.open('','_blank');if(!w){alert('Safari में pop-up की अनुमति दें।');return}w.document.write(page);w.document.close()}
-
 function saveOwner(){data.owner={name:document.getElementById('owner-name').value.trim()||'DhanLaxmi Library',phone:document.getElementById('owner-phone').value.trim()};save();alert('मालिक की जानकारी सेव हो गई।')}
-function exportBackup(){const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='DhanLaxmi-Library-Backup.json';a.click();URL.revokeObjectURL(url)}
-function importBackup(event){const file=event.target.files[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{try{const x=JSON.parse(reader.result);if(!Array.isArray(x.students)||!Array.isArray(x.payments))throw 0;if(!confirm('मौजूदा डेटा की जगह बैकअप डेटा लोड होगा। जारी रखें?'))return;data={students:x.students,payments:x.payments,owner:x.owner||{name:'DhanLaxmi Library',phone:''}};save();alert('बैकअप इम्पोर्ट हो गया।')}catch(e){alert('बैकअप फाइल सही नहीं है।')}};reader.readAsText(file);event.target.value=''}
-async function hashPin(pin){const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(pin));return [...new Uint8Array(d)].map(x=>x.toString(16).padStart(2,'0')).join('')}
-async function setPin(){const pin=document.getElementById('new-pin').value;if(!/^\d{4,12}$/.test(pin)){alert('4 से 12 अंकों का पासकोड डालें।');return}localStorage.setItem('dhanlaxmi-pin-hash',await hashPin(pin));document.getElementById('new-pin').value='';alert('पासकोड सेट हो गया।')}
-async function unlockApp(){const pin=document.getElementById('login-pin').value,stored=localStorage.getItem('dhanlaxmi-pin-hash');const ok=stored?(await hashPin(pin))===stored:pin==='0000';if(!ok){document.getElementById('login-error').textContent='गलत पासकोड।';return}document.getElementById('login-screen').style.display='none'}
-function lockApp(){document.getElementById('login-pin').value='';document.getElementById('login-error').textContent='';document.getElementById('login-message').textContent=localStorage.getItem('dhanlaxmi-pin-hash')?'अपना पासकोड डालें':'पहली बार का पासकोड 0000 है। लॉगिन के बाद सेटिंग में बदलें।';document.getElementById('login-screen').style.display='flex'}
-
-render();
-lockApp();
-if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
-</script>
-</body>
-</html>
+function exportBackup(){let b=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='DhanLaxmi-Library-Backup.json';a.click();URL.revokeObjectURL(u)}
+function importBackup(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!Array.isArray(x.students)||!Array.isArray(x.payments))throw 0;if(!confirm('मौजूदा डेटा की जगह बैकअप आएगा। जारी रखें?'))return;data=x;save();alert('बैकअप इम्पोर्ट हो गया।')}catch(_){alert('बैकअप फाइल सही नहीं है।')}};r.readAsText(f);e.target.value=''}
+async function hashPin(p){let d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(p));return [...new Uint8Array(d)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+async function setPin(){let p=document.getElementById('new-pin').value;if(!/^\d{4,12}$/.test(p)){alert('4 से 12 अंकों का PIN डालें।');return}localStorage.setItem('dhanlaxmi-pin-hash',await hashPin(p));document.getElementById('new-pin').value='';alert('PIN सेव हो गया।')}
+async function unlockApp(){let p=document.getElementById('login-pin').value,h=localStorage.getItem('dhanlaxmi-pin-hash'),ok=h?(await hashPin(p))===h:p==='0000';if(!ok){document.getElementById('login-error').textContent='गलत PIN';return}document.getElementById('login-screen').style.display='none'}
+function lockApp(){document.getElementById('login-pin').value='';document.getElementById('login-error').textContent='';document.getElementById('login-message').textContent=localStorage.getItem('dhanlaxmi-pin-hash')?'अपना PIN डालें':'पहली बार का PIN 0000 है। लॉगिन के बाद बदलें।';document.getElementById('login-screen').style.display='flex'}
+render();lockApp();if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script></body></html>

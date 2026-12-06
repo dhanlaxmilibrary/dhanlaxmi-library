@@ -41,3 +41,10 @@ CLOUD BACKUP:
 - Automatic cloud backup is NOT enabled in this package yet.
 - It needs a Supabase project, an authenticated owner login, a database table and Row Level Security policies. Do not put a service-role key in the app.
 - Until this is configured, use Settings > Download Backup regularly. Data is still local to this iPhone.
+
+
+VERSION 8 UPDATE
+- Added a separate dashboard list for students whose membership expires in 1 to 7 days.
+- Added an Expiring in 1-7 Days filter in the Students section.
+- Added an in-app receipt preview and Download PDF button. PDF download uses jsPDF from a CDN; internet is required. If the library cannot load, a print-to-PDF fallback is provided.
+- Keep the same GitHub Pages repository and URL when replacing these files so existing local data remains on the same origin. Export a JSON backup before updating.

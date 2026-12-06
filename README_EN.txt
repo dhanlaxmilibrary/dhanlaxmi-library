@@ -29,3 +29,15 @@ Important:
 - Data remains on this device. Cloud backup and multi-device synchronization are not enabled.
 - WhatsApp reminders open a prepared message; the user must review and send it.
 - The PIN is a local device lock, not server-side authentication.
+
+
+V7 RECEIPT / WHATSAPP:
+- Receipt now opens inside the app, with Close, Back to Student and Go to Home controls.
+- PDF is generated as a real PDF file (jsPDF is loaded from CDN, so internet is required the first time).
+- On iPhone, use the iOS Share sheet and choose Save to Files if direct download is not offered.
+- WhatsApp receipt and reminder messages are in Hindi; the app interface remains English.
+
+CLOUD BACKUP:
+- Automatic cloud backup is NOT enabled in this package yet.
+- It needs a Supabase project, an authenticated owner login, a database table and Row Level Security policies. Do not put a service-role key in the app.
+- Until this is configured, use Settings > Download Backup regularly. Data is still local to this iPhone.
